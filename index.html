@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кругосветное путешествие - Квиз</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Главный экран -->
+    <div id="main-screen" class="screen active">
+        <button class="profile-btn" onclick="showProfile()">
+            <span class="profile-icon">👤</span>
+            <span class="profile-text">Личный кабинет</span>
+        </button>
+        <div class="container">
+            <header class="header">
+                <h1 class="title">🌍 Кругосветное путешествие</h1>
+                <p class="subtitle">Проверь свои знания о странах и континентах!</p>
+            </header>
+
+            <div class="topics-grid">
+                <div class="topic-card" onclick="selectTopic('europe')">
+                    <div class="topic-icon">🇪🇺</div>
+                    <h3>Европа</h3>
+                    <p>Столицы, культура, история</p>
+                </div>
+                <div class="topic-card" onclick="selectTopic('asia')">
+                    <div class="topic-icon">🇦🇸</div>
+                    <h3>Азия</h3>
+                    <p>Традиции и достопримечательности</p>
+                </div>
+                <div class="topic-card" onclick="selectTopic('america')">
+                    <div class="topic-icon">🇺🇸</div>
+                    <h3>Америка</h3>
+                    <p>Северная и Южная</p>
+                </div>
+                <div class="topic-card" onclick="selectTopic('africa')">
+                    <div class="topic-icon">🇿🇦</div>
+                    <h3>Африка</h3>
+                    <p>Природа и культура</p>
+                </div>
+                <div class="topic-card" onclick="selectTopic('oceania')">
+                    <div class="topic-icon">🇦🇺</div>
+                    <h3>Океания</h3>
+                    <p>Острова и уникальная природа</p>
+                </div>
+                <div class="topic-card" onclick="selectTopic('mixed')">
+                    <div class="topic-icon">🌐</div>
+                    <h3>Смешанная</h3>
+                    <p>Вопросы из всех регионов</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Личный кабинет -->
+    <div id="profile-screen" class="screen">
+        <div class="container">
+            <header class="header">
+                <button class="back-btn" onclick="showMain()">← Назад</button>
+                <h2 class="title">Личный кабинет</h2>
+            </header>
+
+            <div class="profile-content">
+                <div class="profile-form">
+                    <div class="form-group">
+                        <label for="username">Имя пользователя</label>
+                        <input type="text" id="username" placeholder="Введите имя" />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="example@mail.com" />
+                    </div>
+
+                    <button class="btn btn-primary" onclick="saveProfile()">
+                        💾 Сохранить данные
+                    </button>
+
+                    <div id="profile-message" class="message"></div>
+                </div>
+
+                <div class="profile-stats">
+                    <h3>Статистика</h3>
+                    <div id="stats-container">
+                        <div class="stat-item">
+                            <span class="stat-label">Игр сыграно:</span>
+                            <span id="games-played" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Правильных ответов:</span>
+                            <span id="correct-answers" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Лучший результат:</span>
+                            <span id="best-score" class="stat-value">0%</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-secondary" onclick="loadStats()">
+                        📊 Загрузить статистику
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
